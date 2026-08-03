@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bontha Venkata Sai Vamsi — Embedded Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0714;
+    --bg-panel:#150f22;
+    --bg-panel-2:#120b1c;
+    --line:#2b2140;
+    --line-soft:#1c1530;
+    --purple:#b453e0;
+    --purple-dim:#5a2f79;
+    --magenta:#e93cc4;
+    --cyan:#5ad0e0;
+    --text-hi:#f4f0fb;
+    --text-mid:#a99cc0;
+    --text-low:#665a80;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text-hi);
+    font-family:'Inter',sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--purple-dim);color:var(--text-hi);}
+  a{color:inherit;text-decoration:none;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .display{font-family:'Sora',sans-serif;}
+
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;position:relative;z-index:2;}
+
+  /* ---------- starfield + nebula ---------- */
+  .cosmos{position:fixed;inset:0;z-index:0;overflow:hidden;background:
+      radial-gradient(ellipse 70% 50% at 50% 0%, rgba(180,83,224,0.22), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 85% 15%, rgba(233,60,196,0.12), transparent 55%),
+      var(--bg);
+  }
+  .star{position:absolute;border-radius:50%;background:#fff;animation:twinkle ease-in-out infinite;}
+  @keyframes twinkle{0%,100%{opacity:0.15;}50%{opacity:1;}}
+  .drift-star{position:absolute;border-radius:50%;background:#fff;animation:driftdown linear infinite;}
+  @keyframes driftdown{
+    0%{transform:translateY(-5vh);opacity:0;}
+    10%{opacity:0.7;}
+    90%{opacity:0.7;}
+    100%{transform:translateY(105vh);opacity:0;}
+  }
+
+  /* ---------- constellation ---------- */
+  .constellation{position:absolute;pointer-events:none;z-index:0;opacity:0;animation:const-fade 3s ease forwards;animation-delay:0.6s;}
+  @keyframes const-fade{to{opacity:1;}}
+  .constellation line{stroke:#b453e0;stroke-width:1;opacity:0.35;}
+  .constellation circle{fill:#f4f0fb;}
+  .constellation circle.pulse{animation:node-pulse 2.4s ease-in-out infinite;}
+  @keyframes node-pulse{0%,100%{opacity:0.6;}50%{opacity:1;}}
+
+  /* ---------- comet ---------- */
+  .comet{position:absolute;width:3px;height:3px;border-radius:50%;background:#f4f0fb;
+    box-shadow:0 0 10px 2px rgba(233,60,196,0.7);z-index:0;animation:comet-fly linear infinite;}
+  .comet::after{
+    content:'';position:absolute;top:50%;right:0;width:120px;height:1.5px;
+    background:linear-gradient(90deg, transparent, rgba(180,83,224,0.7));
+    transform:translateY(-50%);
+  }
+  @keyframes comet-fly{
+    0%{transform:translate(0,0);opacity:0;}
+    4%{opacity:1;}
+    30%{transform:translate(-420px,320px);opacity:0;}
+    100%{opacity:0;}
+  }
+
+  /* ---------- mountains ---------- */
+  .mountains{position:absolute;left:0;right:0;bottom:0;height:220px;z-index:1;pointer-events:none;}
+  .mountains svg{width:100%;height:100%;display:block;}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,7,20,0.75);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .nav-inner{max-width:1120px;margin:0 auto;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;}
+  .brand{display:flex;align-items:center;gap:11px;font-family:'Sora',sans-serif;font-weight:700;font-size:15px;letter-spacing:0.01em;}
+  .brand .mark{width:22px;height:22px;flex-shrink:0;}
+  .navlinks{display:flex;gap:28px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.03em;color:var(--text-mid);}
+  .navlinks a{transition:color .2s;}
+  .navlinks a:hover{color:var(--purple);}
+  .nav-cta{
+    font-family:'JetBrains Mono',monospace;font-size:12px;
+    border:1px solid var(--purple-dim);color:var(--purple);
+    padding:8px 16px;border-radius:20px;transition:all .2s;white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--purple);color:#0a0714;border-color:var(--purple);}
+
+  /* ---------- hero ---------- */
+  header.hero{
+    position:relative;min-height:88vh;display:flex;flex-direction:column;justify-content:center;
+    padding:60px 0 0;text-align:center;
+  }
+  .hero-greet{font-family:'Inter',sans-serif;font-size:19px;color:var(--text-mid);margin-bottom:18px;}
+  h1.headline{
+    font-family:'Sora',sans-serif;font-weight:800;
+    font-size:clamp(34px,6.4vw,74px);
+    line-height:1.08;letter-spacing:-0.02em;
+    max-width:920px;margin:0 auto;color:var(--text-hi);
+  }
+  h1.headline .grad{
+    background:linear-gradient(100deg, var(--purple), var(--magenta) 60%, var(--cyan));
+    background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:gradmove 6s ease-in-out infinite;
+  }
+  @keyframes gradmove{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+
+  .hero-sub{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text-low);letter-spacing:0.04em;margin:26px auto 0;max-width:560px;text-transform:uppercase;}
+
+  .hero-actions{display:flex;gap:14px;justify-content:center;margin-top:34px;flex-wrap:wrap;position:relative;z-index:3;}
+  .btn-primary,.btn-secondary{
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;
+    padding:13px 26px;border-radius:24px;display:inline-flex;align-items:center;gap:8px;transition:all .2s;
+  }
+  .btn-primary{background:linear-gradient(100deg,var(--purple),var(--magenta));color:#0a0714;font-weight:700;}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(180,83,224,0.35);}
+  .btn-secondary{border:1px solid var(--line);color:var(--text-mid);}
+  .btn-secondary:hover{border-color:var(--purple);color:var(--purple);}
+
+  .hero-badge{
+    position:relative;z-index:3;margin:56px auto 0;width:56px;height:56px;
+    border:1px solid var(--purple-dim);border-radius:16px;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(21,15,34,0.7);backdrop-filter:blur(6px);
+    animation:bob 3.2s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+  .hero-badge span{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:13px;color:var(--purple);}
+
+  /* ---------- stat rail ---------- */
+  .stat-rail{border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:36px 0;position:relative;z-index:2;background:rgba(10,7,20,0.4);}
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);}
+  .stat{padding:0 26px;border-left:1px solid var(--line-soft);text-align:left;}
+  .stat:first-child{border-left:none;padding-left:0;}
+  .stat .num{font-family:'Sora',sans-serif;font-weight:700;font-size:28px;color:var(--text-hi);}
+  .stat .num .u{color:var(--magenta);}
+  .stat .lbl{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--text-low);margin-top:6px;letter-spacing:0.04em;text-transform:uppercase;}
+
+  /* ---------- sections ---------- */
+  section{padding:100px 0;position:relative;z-index:2;}
+  .section-head{margin-bottom:44px;max-width:640px;}
+  .section-eyebrow{
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--magenta);
+    letter-spacing:0.14em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px;
+  }
+  .section-eyebrow::before{content:'';width:22px;height:1px;background:var(--magenta);}
+  h2.section-title{font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(24px,3vw,32px);color:var(--text-hi);}
+  .section-sub{color:var(--text-mid);margin-top:13px;font-size:15px;max-width:560px;}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  .reveal-stagger.in > *{opacity:1;transform:translateY(0);}
+  .reveal-stagger > *{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal-stagger.in > *:nth-child(2){transition-delay:.12s;}
+  .reveal-stagger.in > *:nth-child(3){transition-delay:.24s;}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+  .about-grid p{color:var(--text-mid);font-size:15.5px;line-height:1.85;margin-bottom:17px;}
+  .about-grid p strong{color:var(--text-hi);font-weight:600;}
+
+  /* ---------- skills ---------- */
+  .specsheet{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg-panel);}
+  .sp-row{display:grid;grid-template-columns:210px 1fr;border-bottom:1px solid var(--line);}
+  .sp-row:last-child{border-bottom:none;}
+  .sp-key{
+    padding:19px 22px;font-family:'JetBrains Mono',monospace;font-size:11px;
+    color:var(--magenta);letter-spacing:0.05em;text-transform:uppercase;
+    border-right:1px solid var(--line);background:var(--bg-panel-2);
+  }
+  .sp-val{padding:19px 22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+  .chip{
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-mid);
+    border:1px solid var(--line);padding:5px 10px;border-radius:20px;transition:all .2s;
+  }
+  .chip:hover{border-color:var(--purple-dim);color:var(--text-hi);}
+
+  /* ---------- experience ---------- */
+  .timeline{position:relative;padding-left:32px;}
+  .timeline::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--purple-dim),var(--line-soft) 90%);}
+  .tl-item{position:relative;padding-bottom:56px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-dot{position:absolute;left:-32px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--magenta);}
+  .tl-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:6px;}
+  .tl-role{font-family:'Sora',sans-serif;font-weight:600;font-size:19px;color:var(--text-hi);}
+  .tl-date{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-low);}
+  .tl-org{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--purple);margin-bottom:16px;}
+  .tl-bullets{list-style:none;}
+  .tl-bullets li{color:var(--text-mid);font-size:14.5px;line-height:1.75;padding-left:18px;position:relative;margin-bottom:9px;}
+  .tl-bullets li::before{content:'—';position:absolute;left:0;color:var(--purple-dim);}
+
+  /* ---------- projects ---------- */
+  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .proj-card{border:1px solid var(--line);border-radius:14px;padding:28px;background:var(--bg-panel);transition:border-color .2s, transform .2s;}
+  .proj-card:hover{border-color:var(--purple-dim);transform:translateY(-3px);}
+  .proj-date{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-low);margin-bottom:10px;}
+  .proj-title{font-family:'Sora',sans-serif;font-weight:600;font-size:17px;margin-bottom:10px;color:var(--text-hi);}
+  .proj-desc{color:var(--text-mid);font-size:14px;line-height:1.75;margin-bottom:16px;}
+  .proj-tech{display:flex;flex-wrap:wrap;gap:6px;}
+  .proj-tech span{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--magenta);background:rgba(233,60,196,0.08);border:1px solid var(--purple-dim);padding:3px 9px;border-radius:20px;}
+
+  /* ---------- certs/education ---------- */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:64px;}
+  .list-clean{list-style:none;}
+  .list-clean li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line-soft);font-size:14.5px;color:var(--text-mid);}
+  .list-clean li:first-child{padding-top:0;}
+  .list-clean li .t{color:var(--text-hi);font-weight:500;}
+  .list-clean li .y{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-low);white-space:nowrap;}
+  .edu-item{padding:16px 0;border-bottom:1px solid var(--line-soft);}
+  .edu-item:first-child{padding-top:0;}
+  .edu-item .deg{color:var(--text-hi);font-weight:500;font-size:15px;font-family:'Sora',sans-serif;}
+  .edu-item .sch{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-low);margin-top:6px;}
+
+  /* ---------- contact ---------- */
+  .contact{text-align:center;padding:104px 0 60px;border-top:1px solid var(--line-soft);}
+  .contact .section-eyebrow{justify-content:center;}
+  .contact .section-eyebrow::before{display:none;}
+  .contact h2{font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(28px,4vw,42px);max-width:640px;margin:0 auto 18px;}
+  .contact p{color:var(--text-mid);max-width:460px;margin:0 auto 34px;font-size:15px;}
+  .contact-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .contact-links a{
+    font-family:'JetBrains Mono',monospace;font-size:13px;
+    border:1px solid var(--line);padding:12px 22px;border-radius:24px;
+    display:inline-flex;align-items:center;gap:8px;color:var(--text-mid);transition:all .2s;
+  }
+  .contact-links a:hover{border-color:var(--purple);color:var(--purple);}
+  footer{text-align:center;padding:28px 0 40px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--text-low);position:relative;z-index:2;}
+
+  @media (max-width:860px){
+    .navlinks{display:none;}
+    .stat-grid{grid-template-columns:1fr 1fr;row-gap:24px;}
+    .stat{border-left:none;border-top:1px solid var(--line-soft);padding:20px 0 0;text-align:center;}
+    .about-grid,.two-col{grid-template-columns:1fr;gap:40px;}
+    .proj-grid{grid-template-columns:1fr;}
+    .sp-row{grid-template-columns:1fr;}
+    .sp-key{border-right:none;border-bottom:1px solid var(--line);}
+    .wrap{padding:0 20px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}
+    .reveal,.reveal-stagger > *{opacity:1 !important;transform:none !important;}
+  }
+  a:focus-visible, button:focus-visible{outline:2px solid var(--purple);outline-offset:2px;}
+
+  /* ---------- planet cursor ---------- */
+  @media (hover:hover) and (pointer:fine){
+    body{cursor:none;}
+    a, button{cursor:none;}
+  }
+  #planetCursor{
+    position:fixed;top:0;left:0;width:26px;height:26px;
+    pointer-events:none;z-index:9999;
+    transform:translate(-50%,-50%);
+    transition:width .25s ease, height .25s ease, opacity .2s ease;
+    opacity:0;
+  }
+  #planetCursor.active{opacity:1;}
+  #planetCursor.hovering{width:40px;height:40px;}
+  #planetCursor svg{width:100%;height:100%;overflow:visible;}
+  .planet-ring{animation:ring-spin 6s linear infinite;transform-origin:center;}
+  @keyframes ring-spin{to{transform:rotate(360deg);}}
+  .planet-body{animation:core-blink 1.8s ease-in-out infinite;transform-origin:center;}
+  @keyframes core-blink{0%,100%{opacity:1;}50%{opacity:0.55;}}
+  .cursor-glow{animation:glow-pulse 1.8s ease-in-out infinite;transform-origin:center;}
+  @keyframes glow-pulse{0%,100%{opacity:0.2;r:9;}50%{opacity:0.4;r:11;}}
+
+  @media (prefers-reduced-motion: reduce){
+    #planetCursor{display:none;}
+    body{cursor:auto;}
+    a, button{cursor:pointer;}
+  }
+</style>
+</head>
+<body>
+
+<div id="planetCursor">
+  <svg viewBox="0 0 40 40">
+    <circle class="planet-ring" cx="20" cy="20" r="17" fill="none" stroke="#b453e0" stroke-width="1" stroke-dasharray="2 5" opacity="0.75"/>
+    <circle class="cursor-glow" cx="20" cy="20" r="9" fill="#e93cc4" opacity="0.25"/>
+    <circle class="planet-body" cx="20" cy="20" r="4" fill="#f4f0fb"/>
+    <path d="M20,4 L20,10 M20,30 L20,36 M4,20 L10,20 M30,20 L36,20" stroke="#b453e0" stroke-width="1.2" opacity="0.7"/>
+  </svg>
+</div>
+
+<div class="cosmos" id="cosmos">
+  <svg class="constellation" style="left:6%;top:14%;width:220px;height:160px;" viewBox="0 0 220 160">
+    <line x1="20" y1="80" x2="80" y2="30"/>
+    <line x1="80" y1="30" x2="150" y2="30"/>
+    <line x1="150" y1="30" x2="200" y2="80"/>
+    <line x1="150" y1="30" x2="150" y2="90"/>
+    <line x1="80" y1="30" x2="80" y2="90"/>
+    <line x1="80" y1="90" x2="150" y2="90"/>
+    <line x1="20" y1="80" x2="80" y2="90"/>
+    <line x1="200" y1="80" x2="150" y2="90"/>
+    <circle class="pulse" cx="20" cy="80" r="2.2"/>
+    <circle class="pulse" cx="80" cy="30" r="2.2"/>
+    <circle class="pulse" cx="150" cy="30" r="2.2"/>
+    <circle class="pulse" cx="200" cy="80" r="2.2"/>
+    <circle cx="80" cy="90" r="1.8"/>
+    <circle cx="150" cy="90" r="1.8"/>
+  </svg>
+  <div class="comet" style="top:6%;left:82%;animation-delay:2s;animation-duration:8s;"></div>
+  <div class="comet" style="top:16%;left:68%;animation-delay:6.5s;animation-duration:10s;"></div>
+  <div class="mountains">
+    <svg viewBox="0 0 1200 220" preserveAspectRatio="none">
+      <polygon points="0,220 0,140 120,60 260,150 380,90 520,170 650,70 800,160 920,100 1060,180 1200,110 1200,220" fill="#120b1c" opacity="0.9"/>
+      <polygon points="0,220 0,180 150,120 320,190 480,130 620,200 760,140 900,195 1050,150 1200,200 1200,220" fill="#0a0714"/>
+    </svg>
+  </div>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="9" stroke="#b453e0" stroke-width="1.4"/>
+        <circle cx="12" cy="12" r="2" fill="#e93cc4"/>
+        <path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="#b453e0" stroke-width="1.2"/>
+      </svg>
+      Bontha Venkata Sai Vamsi
+    </div>
+    <div class="navlinks">
+      <a href="#about">Overview</a>
+      <a href="#experience">Experience</a>
+      <a href="#systems">Systems</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="nav-cta" href="mailto:venkatasaivamsibontha@gmail.com">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-greet">Hi, I'm Vamsi.</div>
+    <h1 class="headline">I engineer secure <span class="grad">embedded &amp; IoT systems.</span></h1>
+    <div class="hero-sub">Embedded Linux · Yocto BSP · MQTT / TLS Connectivity · Secure FOTA</div>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#experience">View experience</a>
+      <a class="btn-secondary" href="mailto:venkatasaivamsibontha@gmail.com">Get in touch</a>
+    </div>
+    <div class="hero-badge"><span>&lt;/&gt;</span></div>
+  </div>
+</header>
+
+<div class="stat-rail">
+  <div class="wrap">
+    <div class="stat-grid">
+      <div class="stat"><div class="num">4<span class="u">+</span></div><div class="lbl">Years, Embedded Linux</div></div>
+      <div class="stat"><div class="num">30<span class="u">%+</span></div><div class="lbl">Rootfs size reduction</div></div>
+      <div class="stat"><div class="num">2</div><div class="lbl">SoC platforms, ARM A53/M7</div></div>
+      <div class="stat"><div class="num">TLS<span class="u"> 1.3</span></div><div class="lbl">Secured device connectivity</div></div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">Overview</div>
+      <h2 class="section-title">From board bring-up to the cloud handshake</h2>
+    </div>
+    <div class="about-grid reveal">
+      <div>
+        <p>I work at the layer where hardware decisions become software problems — bringing up peripherals over <strong>SPI, I2C, UART, and USB</strong>, customizing Yocto BSPs, and debugging boot sequences on target with GDB and JTAG until the board behaves.</p>
+        <p>On the connectivity side, I build the application services that let a device speak safely to the outside world: <strong>MQTT 5.0 over TLS 1.3</strong>, multithreaded C++ using POSIX primitives, and SHA-256–verified FOTA pipelines with rollback recovery built in.</p>
+      </div>
+      <div>
+        <p>I'm currently at <strong>AbbVie</strong>, working on production firmware for medical IoT edge devices, after three-plus years building 5G IoT gateway platforms at <strong>L&amp;T Technology Services</strong>.</p>
+        <p>I'm certified in AUTOSAR Adaptive Platform Development, AWS IoT Greengrass &amp; Edge Computing, and IEC 62304 Medical Device Software Lifecycle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="systems">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">Systems</div>
+      <h2 class="section-title">Technical stack, by subsystem</h2>
+      <p class="section-sub">Organized the way it's actually used on the job — one subsystem at a time.</p>
+    </div>
+    <div class="specsheet reveal">
+      <div class="sp-row"><div class="sp-key">Languages</div><div class="sp-val"><span class="chip">Embedded C11</span><span class="chip">C++14</span><span class="chip">Python</span><span class="chip">Bash</span></div></div>
+      <div class="sp-row"><div class="sp-key">Linux &amp; BSP</div><div class="sp-val"><span class="chip">Embedded Linux 5.15</span><span class="chip">Yocto (Kirkstone)</span><span class="chip">U-Boot</span><span class="chip">Device Tree</span></div></div>
+      <div class="sp-row"><div class="sp-key">Hardware</div><div class="sp-val"><span class="chip">ARM Cortex-A53/M7</span><span class="chip">NXP i.MX8M Plus</span><span class="chip">SPI</span><span class="chip">I2C</span><span class="chip">UART</span><span class="chip">GPIO</span><span class="chip">USB</span></div></div>
+      <div class="sp-row"><div class="sp-key">Connectivity</div><div class="sp-val"><span class="chip">MQTT 5.0</span><span class="chip">TCP/IP</span><span class="chip">TLS 1.3</span><span class="chip">HTTPS</span><span class="chip">AT Commands</span><span class="chip">Quectel RM520N-GL</span></div></div>
+      <div class="sp-row"><div class="sp-key">Concurrency</div><div class="sp-val"><span class="chip">POSIX Threads</span><span class="chip">Mutexes</span><span class="chip">Semaphores</span><span class="chip">Message Queues</span><span class="chip">Shared Memory</span></div></div>
+      <div class="sp-row"><div class="sp-key">Security</div><div class="sp-val"><span class="chip">Secure Boot</span><span class="chip">FOTA</span><span class="chip">Firmware Verification</span><span class="chip">SHA-256</span><span class="chip">Rollback Recovery</span></div></div>
+      <div class="sp-row"><div class="sp-key">CI/CD &amp; Debug</div><div class="sp-val"><span class="chip">Jenkins</span><span class="chip">GitLab CI</span><span class="chip">SonarQube</span><span class="chip">cppcheck</span><span class="chip">Git</span><span class="chip">GDB</span><span class="chip">JTAG</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">Experience</div>
+      <h2 class="section-title">Where the systems got built</h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-head"><div class="tl-role">Embedded Software Engineer</div><div class="tl-date">Jan 2026 — Present</div></div>
+        <div class="tl-org">AbbVie · United States</div>
+        <ul class="tl-bullets">
+          <li>Builds Embedded Linux software for ARM-based IoT edge devices, contributing to production firmware for medical connectivity solutions.</li>
+          <li>Designs modular C++ services for secure device management, improving maintainability and feature integration.</li>
+          <li>Extends the Linux BSP with SPI, I2C, UART, USB, and Ethernet support for stable board bring-up across hardware revisions.</li>
+          <li>Implements secure OTA update mechanisms with firmware authentication and encryption for reliable field upgrades.</li>
+          <li>Performs Linux kernel debugging and board bring-up with GDB and JTAG to resolve hardware/software integration issues.</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-head"><div class="tl-role">Embedded / Telecom Software Engineer</div><div class="tl-date">Mar 2020 — Sep 2023</div></div>
+        <div class="tl-org">L&amp;T Technology Services · Bengaluru, India</div>
+        <ul class="tl-bullets">
+          <li>Developed Embedded Linux firmware for 5G IoT gateway platforms on NXP i.MX8M Plus, integrating Quectel RM520N-GL modules via AT commands for cellular connectivity.</li>
+          <li>Led software bring-up with the hardware team: SPI/UART drivers, I2C/GPIO integration, and a vendor USB driver via Device Tree.</li>
+          <li>Customized Yocto (Kirkstone) layers and vendor BSP packages, contributing to a 30%+ reduction in root filesystem size.</li>
+          <li>Designed application-layer MQTT 5.0 over TLS 1.3 communication, including QoS management and reconnect/session logic.</li>
+          <li>Implemented SHA-256 firmware verification within a system-level FOTA architecture with rollback recovery.</li>
+          <li>Extended Jenkins and GitLab CI pipelines with ARM cross-compilation, static analysis, and regression testing; mentored junior engineers.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">Academic Projects</div>
+      <h2 class="section-title">Where the fundamentals were built</h2>
+    </div>
+    <div class="proj-grid reveal-stagger">
+      <div class="proj-card">
+        <div class="proj-date">Jan 2018 — Mar 2018</div>
+        <div class="proj-title">Smart Industrial Automation &amp; Monitoring System</div>
+        <div class="proj-desc">A real-time system for monitoring environmental parameters and controlling industrial equipment, built on an STM32 microcontroller with wireless IoT reporting.</div>
+        <div class="proj-tech"><span>FreeRTOS</span><span>STM32</span><span>SPI/I2C</span><span>MQTT</span><span>ESP8266</span></div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-date">Aug 2018 — Sep 2018</div>
+        <div class="proj-title">Autonomous Obstacle Detection &amp; Navigation Robot</div>
+        <div class="proj-desc">An autonomous mobile robot with closed-loop motor control, using ultrasonic sensing and a PID controller for smooth, interrupt-driven navigation.</div>
+        <div class="proj-tech"><span>ARM Cortex-M4</span><span>PID Control</span><span>UART</span><span>Ultrasonic</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="two-col reveal">
+      <div>
+        <div class="section-head" style="margin-bottom:24px;"><div class="section-eyebrow">Certifications</div><h2 class="section-title" style="font-size:22px;">Continued study</h2></div>
+        <ul class="list-clean">
+          <li><span class="t">AUTOSAR Adaptive Platform Development</span><span class="y">2023</span></li>
+          <li><span class="t">AWS IoT Greengrass &amp; Edge Computing</span><span class="y">2022</span></li>
+          <li><span class="t">IEC 62304 Medical Device Software Lifecycle</span><span class="y">2020</span></li>
+          <li><span class="t">Mastering the FreeRTOS Real-Time Kernel</span><span class="y">2018</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="section-head" style="margin-bottom:24px;"><div class="section-eyebrow">Education</div><h2 class="section-title" style="font-size:22px;">Foundations</h2></div>
+        <div class="edu-item"><div class="deg">Master of Science, Electronics and Computer Engineering</div><div class="sch">Youngstown State University · Youngstown, OH</div></div>
+        <div class="edu-item"><div class="deg">Bachelor of Technology, Electronics and Communication Engineering</div><div class="sch">Presidency University · Bengaluru, India</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="section-eyebrow">Contact</div>
+    <h2>Have a board that needs bringing up, or a fleet that needs a safer update path?</h2>
+    <p>Open to embedded software and IoT connectivity roles — happy to talk through a specific system or a general fit.</p>
+    <div class="contact-links reveal">
+      <a href="mailto:venkatasaivamsibontha@gmail.com">✉ venkatasaivamsibontha@gmail.com</a>
+      <a href="tel:+14123298245">☎ +1 412-329-8245</a>
+      <a href="https://linkedin.com/in/bontha-venkata-sai-vamsi-199b41222" target="_blank" rel="noopener">in/bontha-venkata-sai-vamsi</a>
+    </div>
+  </div>
+</section>
+
+<footer>Youngstown, OH, USA</footer>
+
+<script>
+  const cosmos = document.getElementById('cosmos');
+  const starColors = ['#ffffff','#ffffff','#ffffff','#e5d4f5','#f0d9ee'];
+  for (let i = 0; i < 220; i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random()*2.2 + 0.5;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = Math.random()*100 + '%';
+    s.style.top = Math.random()*72 + '%';
+    s.style.background = starColors[Math.floor(Math.random()*starColors.length)];
+    s.style.animationDuration = (2 + Math.random()*4) + 's';
+    s.style.animationDelay = (Math.random()*4) + 's';
+    cosmos.appendChild(s);
+  }
+  for (let i = 0; i < 30; i++){
+    const s = document.createElement('div');
+    s.className = 'drift-star';
+    const size = Math.random()*1.6 + 0.8;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = Math.random()*100 + '%';
+    s.style.animationDuration = (16 + Math.random()*18) + 's';
+    s.style.animationDelay = (Math.random()*18) + 's';
+    cosmos.appendChild(s);
+  }
+
+  const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // planet cursor
+  const cursorEl = document.getElementById('planetCursor');
+  const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (hasFinePointer && cursorEl){
+    let mx = window.innerWidth/2, my = window.innerHeight/2;
+    let cx = mx, cy = my;
+    document.addEventListener('mousemove', (e) => {
+      mx = e.clientX; my = e.clientY;
+      cursorEl.classList.add('active');
+    });
+    document.addEventListener('mouseleave', () => cursorEl.classList.remove('active'));
+    const interactive = 'a, button, input, .chip, .proj-card';
+    document.addEventListener('mouseover', (e) => {
+      if (e.target.closest(interactive)) cursorEl.classList.add('hovering');
+    });
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest(interactive)) cursorEl.classList.remove('hovering');
+    });
+    function raf(){
+      cx += (mx - cx) * 0.2;
+      cy += (my - cy) * 0.2;
+      cursorEl.style.left = cx + 'px';
+      cursorEl.style.top = cy + 'px';
+      requestAnimationFrame(raf);
+    }
+    raf();
+  }
+</script>
+
+</body>
+</html>
